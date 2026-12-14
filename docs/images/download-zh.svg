@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="60" viewBox="0 0 270 60">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34c26b"/><stop offset="1" stop-color="#22a556"/></linearGradient></defs>
+  <rect x="0.5" y="0.5" width="269" height="59" rx="14" fill="url(#g)" stroke="#1b8a47"/>
+  <g transform="translate(26 16)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v18M6 13l8 8 8-8M3 26h22"/></g>
+  <text x="66" y="38" fill="#fff" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="21" font-weight="600">下载 macOS 版</text>
+</svg>

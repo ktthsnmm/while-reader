@@ -1,0 +1,2 @@
+Word lookup now uses only your Mac’s built-in dictionaries: offline and free. AI explanations and the membership are gone, so the app is completely free. Clicking part of a Japanese verb while reading (like 読んで) finds the whole word and its dictionary form.
+Built-in word lists: JLPT N5–N1. Click “Built-in word lists…” in the sidebar to add a whole list at once.

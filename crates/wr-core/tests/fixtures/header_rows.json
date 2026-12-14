@@ -1,0 +1,214 @@
+[
+ {
+  "cells": [
+   "单词",
+   "释义"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "word",
+   "meaning"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "word",
+   "单词"
+  ],
+  "header": false
+ },
+ {
+  "cells": [
+   "answer",
+   "答案"
+  ],
+  "header": false
+ },
+ {
+  "cells": [
+   "序号",
+   "释义",
+   "单词",
+   "发音",
+   "例句"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "编号",
+   "表达",
+   "读音",
+   "英文释义",
+   "中文意思",
+   "已掌握"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "编号",
+   "词",
+   "读音",
+   "引申义",
+   "备注"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "表达",
+   "读音",
+   "中文意思"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "apple",
+   "苹果"
+  ],
+  "header": false
+ },
+ {
+  "cells": [
+   "Word (JP)",
+   "释义：",
+   "例句1"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "Word",
+   "Meaning",
+   "Source",
+   "Level"
+  ],
+  "header": false
+ },
+ {
+  "cells": [
+   "Word",
+   "Source",
+   "Level",
+   "Page"
+  ],
+  "header": false
+ },
+ {
+  "cells": [
+   "No.",
+   "Note"
+  ],
+  "header": false
+ },
+ {
+  "cells": [
+   "#",
+   "id"
+  ],
+  "header": false
+ },
+ {
+  "cells": [
+   "日语例句",
+   "中文翻译",
+   "单词"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "  Front ",
+   " Back*"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "单词",
+   "这是一句很长很长的说明文字，绝对不是列名而是一句话"
+  ],
+  "header": false
+ },
+ {
+  "cells": [
+   "单词",
+   "",
+   "释义"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "",
+   ""
+  ],
+  "header": false
+ },
+ {
+  "cells": [
+   "Kanji",
+   "Kana",
+   "English"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "term",
+   "definition",
+   "example sentence",
+   "part of speech"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "見出し語",
+   "読み方",
+   "意味"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "单词 (英)",
+   "释义（中）"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "单词12",
+   "释义3"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "单词123",
+   "释义"
+  ],
+  "header": false
+ },
+ {
+  "cells": [
+   "q",
+   "a"
+  ],
+  "header": true
+ },
+ {
+  "cells": [
+   "词",
+   "词性",
+   "释义"
+  ],
+  "header": true
+ }
+]

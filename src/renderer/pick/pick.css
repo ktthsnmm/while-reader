@@ -1,0 +1,25 @@
+/* 划词查词的小按钮：选中文字后在光标旁冒出来的那个圆点 */
+html,
+body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 2px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 50%;
+  background: #2f6fed;
+  color: #fff;
+  font: 600 15px/28px -apple-system, sans-serif;
+  cursor: pointer;
+}
+button:hover {
+  background: #1f5bd0;
+}

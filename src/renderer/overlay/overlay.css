@@ -1,0 +1,59 @@
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* 被鼠标悬停的那一条：不透明、在最上面 */
+.dm.is-hover {
+  opacity: 1;
+  z-index: 5;
+}
+
+/* 标成「已眼熟」后淡出 */
+.dm.is-leaving {
+  transition: opacity 0.22s ease;
+  opacity: 0;
+}
+
+/* 快捷键操作的回执：屏幕下方闪一句话 */
+.notice {
+  position: fixed;
+  left: 50%;
+  bottom: 9%;
+  z-index: 10;
+  max-width: 72%;
+  padding: 9px 18px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(20, 22, 28, 0.84);
+  color: #fff;
+  font:
+    500 15px/1.4 -apple-system,
+    'PingFang SC',
+    'Hiragino Sans',
+    'Microsoft YaHei',
+    sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+  pointer-events: none;
+}
+
+.notice.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

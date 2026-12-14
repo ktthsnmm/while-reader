@@ -1,0 +1,127 @@
+{
+  "app": "while-reader",
+  "version": 1,
+  "name": "Sample · Everyday Japanese",
+  "cards": [
+    {
+      "front": "頑張る",
+      "reading": "がんばる",
+      "back": "to do one's best; to hang in there",
+      "example": "試験のために頑張る。 / I'll do my best for the exam."
+    },
+    {
+      "front": "大丈夫",
+      "reading": "だいじょうぶ",
+      "back": "all right; okay",
+      "example": "大丈夫ですか。 / Are you okay?"
+    },
+    {
+      "front": "約束",
+      "reading": "やくそく",
+      "back": "promise; appointment",
+      "example": "約束を守る。 / Keep a promise."
+    },
+    {
+      "front": "忘れる",
+      "reading": "わすれる",
+      "back": "to forget",
+      "example": "傘を忘れた。 / I forgot my umbrella."
+    },
+    {
+      "front": "覚える",
+      "reading": "おぼえる",
+      "back": "to remember; to memorize",
+      "example": "単語を覚える。 / Memorize words."
+    },
+    {
+      "front": "急ぐ",
+      "reading": "いそぐ",
+      "back": "to hurry",
+      "example": "急いでください。 / Please hurry."
+    },
+    {
+      "front": "便利",
+      "reading": "べんり",
+      "back": "convenient; handy",
+      "example": "この店は便利だ。 / This shop is convenient."
+    },
+    {
+      "front": "簡単",
+      "reading": "かんたん",
+      "back": "easy; simple",
+      "example": "簡単な質問です。 / It's an easy question."
+    },
+    {
+      "front": "経験",
+      "reading": "けいけん",
+      "back": "experience",
+      "example": "いい経験になった。 / It was a good experience."
+    },
+    {
+      "front": "準備",
+      "reading": "じゅんび",
+      "back": "preparation",
+      "example": "準備ができた。 / I'm ready."
+    },
+    {
+      "front": "相談",
+      "reading": "そうだん",
+      "back": "consultation; talking something over",
+      "example": "友達に相談する。 / Talk it over with a friend."
+    },
+    {
+      "front": "楽しみ",
+      "reading": "たのしみ",
+      "back": "something to look forward to",
+      "example": "週末が楽しみだ。 / I'm looking forward to the weekend."
+    },
+    {
+      "front": "懐かしい",
+      "reading": "なつかしい",
+      "back": "nostalgic; dear old",
+      "example": "懐かしい歌だね。 / What a nostalgic song."
+    },
+    {
+      "front": "勿体ない",
+      "reading": "もったいない",
+      "back": "wasteful; too good to waste",
+      "example": "捨てるのはもったいない。 / It's a waste to throw it away."
+    },
+    {
+      "front": "見透かす",
+      "reading": "みすかす",
+      "back": "to see through (someone)",
+      "example": "相手の考えを見透かす。 / See through what the other person is thinking."
+    },
+    {
+      "front": "ためらう",
+      "reading": "ためらう",
+      "back": "to hesitate",
+      "example": "答えるのをためらった。 / I hesitated to answer."
+    },
+    {
+      "front": "相変わらず",
+      "reading": "あいかわらず",
+      "back": "as usual; same as ever",
+      "example": "相変わらず元気だね。 / You're as lively as ever."
+    },
+    {
+      "front": "一生懸命",
+      "reading": "いっしょうけんめい",
+      "back": "with all one's might",
+      "example": "一生懸命に練習する。 / Practice with all your might."
+    },
+    {
+      "front": "せっかく",
+      "reading": "せっかく",
+      "back": "with much trouble; specially (wasted effort)",
+      "example": "せっかく来たのに閉まっていた。 / I came all this way and it was closed."
+    },
+    {
+      "front": "どうせ",
+      "reading": "どうせ",
+      "back": "anyway; after all (resigned)",
+      "example": "どうせ間に合わない。 / We won't make it anyway."
+    }
+  ]
+}

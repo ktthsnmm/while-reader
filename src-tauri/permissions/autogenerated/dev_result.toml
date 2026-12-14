@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dev-result"
+description = "Enables the dev_result command without any pre-configured scope."
+commands.allow = ["dev_result"]
+
+[[permission]]
+identifier = "deny-dev-result"
+description = "Denies the dev_result command without any pre-configured scope."
+commands.deny = ["dev_result"]

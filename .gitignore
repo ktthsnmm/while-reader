@@ -1,0 +1,10 @@
+node_modules/
+dist/
+native/bin/
+.DS_Store
+*.log
+target/
+src-tauri/gen/
+src/vendor/
+src-tauri/binaries/
+.secrets/

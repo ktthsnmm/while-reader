@@ -1,0 +1,44 @@
+[package]
+name = "while-reader"
+description = "While Reader：弹幕背词"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+default-run = "while-reader"
+
+[lib]
+name = "while_reader_lib"
+crate-type = ["rlib"]
+
+[features]
+# 在线语音用 Google 翻译的朗读接口。那不是正式对外的服务，只能自己用：给别人的版本不开（默认就不开）
+google-tts = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+wr-core = { path = "../crates/wr-core" }
+tauri = { version = "2", features = ["macos-private-api", "tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+base64 = "0.22"
+rand = "0.8"
+sha1 = "0.10"
+hex = "0.4"
+chrono = "0.4"
+notify = "6"
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+tauri-plugin-updater = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = { version = "0.6", features = ["exception"] }
+block2 = "0.6"
+objc2-foundation = { version = "0.3", features = ["NSString", "NSNotification", "NSDistributedNotificationCenter", "NSOperation", "NSDictionary", "NSValue", "NSArray", "NSGeometry", "NSObject", "NSURL", "NSThread", "NSLocale", "block2"] }
+objc2-app-kit = { version = "0.3", features = ["NSWindow", "NSPanel", "NSScreen", "NSEvent", "NSWorkspace", "NSApplication", "NSResponder", "NSView", "NSGraphics", "NSRunningApplication", "NSColor", "NSCursor", "NSImage", "NSPasteboard", "NSPasteboardItem", "block2"] }
+objc2-service-management = { version = "0.3", features = ["SMAppService"] }
+libc = "0.2"
+tokio = { version = "1", features = ["sync"] }

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "While Reader",
+  "mainBinaryName": "While Reader",
+  "version": "0.8.0",
+  "identifier": "com.whilereader.app",
+  "build": {
+    "frontendDist": "../src",
+    "beforeBuildCommand": "node scripts/prepare-tauri.mjs",
+    "beforeDevCommand": "node scripts/prepare-tauri.mjs --dev"
+  },
+  "app": {
+    "windows": [],
+    "macOSPrivateApi": true,
+    "withGlobalTauri": false,
+    "security": {
+      "csp": null,
+      "dangerousDisableAssetCspModification": true,
+      "freezePrototype": false
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZDNzVCODY5Nzk0Nzc5M0YKUldRL2VVZDVhYmgxYk55Y1IwM3lrSktwLzM3cC9XWGtDb0YwWnZKeHdESEFudFRKL2cyNEg3bkkK",
+      "endpoints": [
+        "https://lettherebe.io/while-reader/latest.json"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app",
+      "dmg"
+    ],
+    "category": "Education",
+    "copyright": "© KWUN KUI YANG",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns"
+    ],
+    "externalBin": [
+      "binaries/wr-audio",
+      "binaries/wr-touchbar"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "dmg": {
+        "windowSize": {
+          "width": 540,
+          "height": 380
+        }
+      }
+    }
+  }
+}

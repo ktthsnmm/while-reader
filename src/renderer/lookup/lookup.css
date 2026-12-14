@@ -1,0 +1,417 @@
+/*
+ * While Reader 自带的查词页面（见 lookup.js）。
+ * 两种样子：mode-strip 是阅读带旁边的小窗（句子在上、解释卡片排在句子下面，窗口跟着内容变高）；
+ * mode-page 是读书页「正文」里的一整章（卡片浮在词旁边）。
+ * 配色：data-theme 是 light / dark / eye（护眼暖色）/ green / auto（跟系统：浅色时是护眼暖色）。
+ */
+
+:root {
+  --bg: #f6f0e2;
+  --text: #3a3226;
+  --muted: #8a7f6c;
+  --faint: #b3a891;
+  --accent: #b0601c;
+  --accent-soft: rgba(176, 96, 28, 0.12);
+  --card: #fffaf0;
+  --line: #e3d8c2;
+  --hover: rgba(176, 96, 28, 0.1);
+  --saved: rgba(255, 190, 0, 0.3);
+  --error: #b3261e;
+  color-scheme: light;
+}
+
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --faint: #a1a1a6;
+  --accent: #0a66d8;
+  --accent-soft: rgba(10, 102, 216, 0.1);
+  --card: #f7f7f9;
+  --line: #e2e2e7;
+  --hover: rgba(10, 102, 216, 0.08);
+  --saved: rgba(255, 196, 0, 0.32);
+}
+
+:root[data-theme='green'] {
+  --bg: #e4efdf;
+  --text: #24331f;
+  --muted: #667a5f;
+  --faint: #9aac93;
+  --accent: #3c7a2f;
+  --accent-soft: rgba(60, 122, 47, 0.12);
+  --card: #f2f8ef;
+  --line: #c9dbc1;
+  --hover: rgba(60, 122, 47, 0.1);
+  --saved: rgba(255, 196, 0, 0.32);
+}
+
+:root[data-theme='dark'] {
+  --bg: #1d1d20;
+  --text: #ececef;
+  --muted: #a0a0a8;
+  --faint: #6f6f78;
+  --accent: #8ab4ff;
+  --accent-soft: rgba(138, 180, 255, 0.14);
+  --card: #29292e;
+  --line: #3a3a41;
+  --hover: rgba(138, 180, 255, 0.12);
+  --saved: rgba(255, 204, 77, 0.26);
+  --error: #ff8a80;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] {
+    --bg: #1d1d20;
+    --text: #ececef;
+    --muted: #a0a0a8;
+    --faint: #6f6f78;
+    --accent: #8ab4ff;
+    --accent-soft: rgba(138, 180, 255, 0.14);
+    --card: #29292e;
+    --line: #3a3a41;
+    --hover: rgba(138, 180, 255, 0.12);
+    --saved: rgba(255, 204, 77, 0.26);
+    --error: #ff8a80;
+    color-scheme: dark;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-bg,
+.no-bg body {
+  background: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- 文字 ---------- */
+
+.text {
+  overflow-wrap: anywhere;
+}
+
+/* 分好的词：鼠标移上去有底色，点一下就解释 */
+.w {
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.w:hover {
+  background: var(--hover);
+}
+
+/* 收藏过的词 */
+.w.saved {
+  background: var(--saved);
+}
+
+/* 正在解释的那个词 */
+.w.picked {
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+
+/* strip 里补出来的前后半句：淡一点，一眼看得出带子上滚到的是哪一截 */
+.off {
+  color: var(--muted);
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* ---------- strip：阅读带旁边的小窗 ---------- */
+
+.mode-strip body {
+  /* 光标下面地方不够时窗口比内容矮，得能滚到底下的按钮 */
+  overflow-x: hidden;
+  overflow-y: auto;
+  user-select: text;
+}
+
+.mode-strip #reader {
+  position: relative;
+  padding: 8px 14px 12px;
+  font-size: 19px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  user-select: none;
+}
+
+.head-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.icon-btn {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.icon-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.mode-strip .text p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ---------- page：一整章 ---------- */
+
+.mode-page #reader {
+  position: relative;
+  max-width: 46em;
+  margin: 0 auto;
+  padding: 14px 20px 45vh 8px;
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+.para {
+  position: relative;
+  padding-left: 30px;
+  border-radius: 6px;
+}
+
+.para p {
+  margin: 0;
+  padding: 0.3em 0;
+}
+
+.para.heading p {
+  padding-top: 0.9em;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+/* 读到的那一段：左边一条竖线 */
+.para.now {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* 「从这一段开始读」：鼠标移到这一段上才出来；读到的那一段一直显示 */
+.from {
+  position: absolute;
+  top: 0.55em;
+  left: 6px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 20px;
+  opacity: 0;
+}
+
+.para:hover .from,
+.para.now .from,
+.from:focus-visible {
+  opacity: 1;
+}
+
+.from:hover {
+  background: var(--hover);
+  color: var(--accent);
+}
+
+/* ---------- 圈了一段之后浮出来的按钮 ---------- */
+
+.bubble {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  font-size: 13px;
+  line-height: 1;
+  user-select: none;
+}
+
+.bubble button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+}
+
+.bubble button:hover {
+  background: var(--hover);
+  color: var(--accent);
+}
+
+/* ---------- 解释卡片 ---------- */
+
+.card {
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 10px 14px 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  user-select: text;
+}
+
+.mode-strip .card {
+  margin-top: 10px;
+}
+
+.mode-page .card {
+  position: absolute;
+  z-index: 10;
+  width: min(440px, calc(100% - 16px));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.card-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-term {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.star {
+  font-size: 17px;
+}
+
+.star.on {
+  color: #e8a400;
+}
+
+.card-note {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.card-wait {
+  color: var(--muted);
+}
+
+.card-wait::after {
+  content: '';
+  display: inline-block;
+  width: 1.2em;
+  text-align: left;
+  animation: dots 1.2s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0% {
+    content: '';
+  }
+  25% {
+    content: '.';
+  }
+  50% {
+    content: '..';
+  }
+  75% {
+    content: '...';
+  }
+}
+
+.card-error {
+  color: var(--error);
+}
+
+.card-retry {
+  margin-top: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+}
+
+.card-retry:hover {
+  background: var(--hover);
+}
+
+/* 系统词典查到的，一本一段。整块太高就在里面滚 */
+.dict-list {
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.dict-entry {
+  margin-top: 8px;
+}
+
+.dict-name {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dict-text {
+  max-height: 6.4em;
+  overflow: hidden;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.dict-text.open {
+  max-height: none;
+}
+
+.dict-more {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: underline;
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "select",
+  "description": "划词查词的小按钮和小窗（我们自己的页面）：只给它们转消息这一个口子。dev_result 只在开发版里有用",
+  "windows": ["pick-*", "popup-*"],
+  "permissions": ["allow-lookup-msg", "allow-dev-result"]
+}

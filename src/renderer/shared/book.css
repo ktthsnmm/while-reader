@@ -1,0 +1,196 @@
+/* 读书（Beta）：阅读带，和带子上一句一句滚过去的正文。覆盖层和读书页里的预览共用这份样式。
+ *
+ *   <div class="book theme-dark font-system pos-bottom is-on">   ← 阅读带：横贯屏幕的一条
+ *     <div class="book-track">
+ *       <div class="book-item alt"> 一小段正文 </div>            ← 词可以包在 <span class="bw"> 里（分词留空），
+ *     </div>                                                        开头可以是 <b>（词首加粗），注音是 <ruby>
+ *     <div class="book-bar"></div>                                ← 这一章读了多少
+ *     <div class="book-hint">已暂停 …</div>                       ← 带子旁边的一句提示
+ *   </div>
+ */
+
+.book {
+  --book-size: 34px;
+  --book-spacing: 0.06em;
+  --book-bg: rgba(18, 19, 24, 0.88);
+  --book-fg: #ffffff;
+  --book-fg-alt: #ffe7a3;
+  --book-accent: #6ee7b7;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(var(--book-size) * 2.2);
+  background: var(--book-bg);
+  color: var(--book-fg);
+  font-size: var(--book-size);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  user-select: none;
+}
+
+.book.is-on {
+  opacity: 1;
+}
+
+/* 在屏幕的哪里（覆盖层里用；预览里带子就是整块） */
+.book.pos-top {
+  top: 6%;
+}
+
+.book.pos-middle {
+  top: 50%;
+  margin-top: calc(var(--book-size) * -1.1);
+}
+
+.book.pos-bottom {
+  bottom: 8%;
+}
+
+/* 米色底、深色字：对比没那么强烈，不刺眼 */
+.book.theme-cream {
+  --book-bg: rgba(250, 243, 224, 0.96);
+  --book-fg: #2a2925;
+  --book-fg-alt: #1c4a78;
+  --book-accent: #0f766e;
+}
+
+/* 没有底，只有描了边的字：遮挡最少 */
+.book.theme-clear {
+  --book-bg: transparent;
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.95),
+    0 0 5px rgba(0, 0, 0, 0.75),
+    1px 1px 1px rgba(0, 0, 0, 0.9),
+    -1px -1px 1px rgba(0, 0, 0, 0.9),
+    1px -1px 1px rgba(0, 0, 0, 0.9),
+    -1px 1px 1px rgba(0, 0, 0, 0.9);
+}
+
+.book.font-system {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei',
+    'Noto Sans CJK SC', sans-serif;
+}
+
+/* 圆体：笔画末端是圆的，字形更松 */
+.book.font-rounded {
+  font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Yuanti SC', 'Hiragino Maru Gothic ProN', 'YouYuan', 'Microsoft YaHei UI',
+    sans-serif;
+}
+
+.book.font-rounded :lang(ja) {
+  font-family: ui-rounded, 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', 'Yuanti SC', sans-serif;
+}
+
+/* 手写风：每个字母长得都不太一样，b d p q 不容易混 */
+.book.font-hand {
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Hannotate SC', 'Yuanti SC', 'Hiragino Maru Gothic ProN', 'KaiTi', sans-serif;
+}
+
+.book.font-hand :lang(ja) {
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Hiragino Maru Gothic ProN', 'Yuanti SC', sans-serif;
+}
+
+.book-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* 两头渐隐：字是慢慢露出来、慢慢退场的，不是从屏幕边上硬切出来 */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
+}
+
+.book-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  font-weight: 500;
+  /* 一行的高度就是带子的高度：字居中，注音放在上面空出来的地方 */
+  line-height: calc(var(--book-size) * 2.2);
+  letter-spacing: var(--book-spacing);
+  white-space: pre;
+  will-change: transform;
+}
+
+.book-item.alt {
+  color: var(--book-fg-alt);
+}
+
+/* 章节标题、「读完了」 */
+.book-item.head,
+.book-item.end {
+  color: var(--book-accent);
+  font-weight: 700;
+}
+
+/* 词首加粗：其余的字细一点，粗细才拉得开 */
+.book.emph .book-item {
+  font-weight: 400;
+}
+
+.book-item b {
+  font-weight: 800;
+}
+
+/* 分词留空：中文、日文的词和词之间空开一点 */
+.book.gap .bw-gap {
+  margin-left: 0.34em;
+}
+
+.book-item rt {
+  font-size: 0.4em;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.1;
+  opacity: 0.86;
+  user-select: none;
+}
+
+.book-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--book-accent);
+  opacity: 0.75;
+  transition: width 0.6s ease;
+}
+
+.book-hint {
+  position: absolute;
+  left: 18px;
+  bottom: calc(100% + 8px);
+  max-width: 80%;
+  padding: 5px 13px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(20, 22, 28, 0.86);
+  color: #fff;
+  font:
+    500 13px/1.45 -apple-system,
+    'PingFang SC',
+    'Hiragino Sans',
+    'Microsoft YaHei',
+    sans-serif;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-shadow: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.book-hint.is-on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 带子在屏幕顶上的时候，提示放到带子下面 */
+.book.pos-top .book-hint {
+  top: calc(100% + 8px);
+  bottom: auto;
+}

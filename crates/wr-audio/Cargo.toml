@@ -1,0 +1,10 @@
+[package]
+name = "wr-audio"
+description = "While Reader 的声音检测小助手：哪些应用在放声音、哪些在用麦克风（向 CoreAudio 查询，标准输出一行一条 JSON）"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+# select / pipe / proc_pidpath / dlsym 这些系统调用的声明（CoreAudio、dispatch 的几个在 src/ffi.rs 里手写）
+libc = "0.2"

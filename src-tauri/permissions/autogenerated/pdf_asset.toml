@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-pdf-asset"
+description = "Enables the pdf_asset command without any pre-configured scope."
+commands.allow = ["pdf_asset"]
+
+[[permission]]
+identifier = "deny-pdf-asset"
+description = "Denies the pdf_asset command without any pre-configured scope."
+commands.deny = ["pdf_asset"]

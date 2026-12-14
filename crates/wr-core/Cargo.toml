@@ -1,0 +1,27 @@
+[package]
+name = "wr-core"
+description = "While Reader 的纯逻辑：设置、词库、抽词、导入、读书、朗读文本……不碰窗口和系统接口，方便单元测试"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+rand = "0.8"
+base64 = "0.22"
+chrono = "0.4"
+regex = "1"
+fancy-regex = "0.14"
+# 中日文分词（原来用的是系统的 Intl.Segmenter）。只用到中日文词典，见 book_text.rs；版本锁在 2.4.x，因为直接用了它内部的数据接口
+icu_segmenter = { version = "~2.4", default-features = false, features = ["compiled_data"] }
+icu_provider = "~2.4"
+url = "2"
+indexmap = "2"
+# EPUB、Excel 表格是 ZIP 包：解压（只用到 raw deflate）
+miniz_oxide = "0.8"
+# XML 文件声明的各种编码（GBK、Shift_JIS……）：和 JS 的 TextDecoder 一样按 WHATWG 编码标准来
+encoding_rs = "0.8"
+
+[dev-dependencies]
+tempfile = "3"

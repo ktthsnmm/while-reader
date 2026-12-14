@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "lookup",
+  "description": "查词小窗（自带的查词页面，或者课堂播放器的页面）：只给它转消息这一个口子。local 默认是 true，所以自带的页面（tauri://）也算在内。dev_result 只在开发版里有用（端到端自检交回结果），打包好的应用里它什么都不做",
+  "windows": ["lookup"],
+  "remote": { "urls": ["http://localhost:*/*"] },
+  "permissions": ["allow-lookup-msg", "allow-dev-result"]
+}

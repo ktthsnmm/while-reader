@@ -1,0 +1,1895 @@
+{
+ "cases": [
+  {
+   "name": "对象数组、字段别名",
+   "text": "[{\"word\":\"apple\",\"phonetic\":\"ˈæpl\",\"meaning\":\"苹果\",\"example\":\"an apple a day\",\"tip\":\"水果\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "apple",
+      "reading": "ˈæpl",
+      "back": "苹果",
+      "example": "an apple a day",
+      "note": "水果"
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "中文字段名、数字值",
+   "text": "[{\"问题\":\"1+1\",\"答案\":2}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "1+1",
+      "reading": "",
+      "back": "2",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "数组的数组",
+   "text": "[[\"a\",\"甲\"],[\"b\",\"乙\",\"丙\",\"\",\" 丁 \"],[],[null,{\"x\":1}]]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "a",
+      "reading": "",
+      "back": "甲",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "b",
+      "reading": "",
+      "back": "乙",
+      "example": "",
+      "note": "丙 · 丁"
+     },
+     {
+      "front": "1",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "字符串数组",
+   "text": "[\"只有正面\"]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "只有正面",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "对象映射、嵌套数组",
+   "text": "{\"apple\":\"苹果\",\"pear\":[\"梨\",\"梨子\"]}",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "apple",
+      "reading": "",
+      "back": "苹果",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "pear",
+      "reading": "",
+      "back": "梨；梨子",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "认不出的字段名",
+   "text": "[{\"en\":\"cat\",\"zh\":\"猫\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "cat",
+      "reading": "",
+      "back": "猫",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "词性和序号",
+   "text": "[{\"id\":1,\"word\":\"abandon\",\"pos\":\"v.\",\"meaning\":\"放弃\"},{\"id\":2,\"jp\":\"生じる\",\"cn\":\"产生\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "abandon",
+      "reading": "",
+      "back": "v. 放弃",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "生じる",
+      "reading": "",
+      "back": "产生",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "decks：词库名退回文件名",
+   "text": "{\"name\":\"外层\",\"decks\":[{\"name\":\"A\",\"cards\":[{\"front\":\"a\"}]},{\"name\":\"B\",\"cards\":[\"b\"]},{\"foo\":\"bar\"},\"str\",[[\"c\",\"C\"]]]}",
+   "fileName": "dir/multi.json",
+   "expected": {
+    "cards": [
+     {
+      "front": "a",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "b",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "foo",
+      "reading": "",
+      "back": "bar",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "c",
+      "reading": "",
+      "back": "C",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "multi"
+   }
+  },
+  {
+   "name": "name 去空白",
+   "text": "{\"name\":\"  我的  \",\"cards\":[{\"front\":\"x\"}]}",
+   "fileName": "x.json",
+   "expected": {
+    "cards": [
+     {
+      "front": "x",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "我的"
+   }
+  },
+  {
+   "name": "title + items",
+   "text": "{\"title\":\"T\",\"items\":[{\"term\":\"t\"}]}",
+   "fileName": "f.json",
+   "expected": {
+    "cards": [
+     {
+      "front": "t",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "T"
+   }
+  },
+  {
+   "name": "deck + words",
+   "text": "{\"deck\":\"D\",\"words\":[\"w\"]}",
+   "fileName": "f.json",
+   "expected": {
+    "cards": [
+     {
+      "front": "w",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "D"
+   }
+  },
+  {
+   "name": "name 是 null 时看 title",
+   "text": "{\"name\":null,\"title\":\"T2\",\"data\":[\"d\"]}",
+   "fileName": "f.json",
+   "expected": {
+    "cards": [
+     {
+      "front": "d",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "T2"
+   }
+  },
+  {
+   "name": "name 不是字符串：不看 title，退回文件名",
+   "text": "{\"name\":5,\"title\":\"X\",\"list\":[\"l\"]}",
+   "fileName": "g.json",
+   "expected": {
+    "cards": [
+     {
+      "front": "l",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "g"
+   }
+  },
+  {
+   "name": "空 name 退回文件名",
+   "text": "{\"name\":\"   \",\"entries\":[\"e\"]}",
+   "fileName": "C:\\dir\\sub/我的词库.JSON",
+   "expected": {
+    "cards": [
+     {
+      "front": "e",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "我的词库"
+   }
+  },
+  {
+   "name": "notes 列表",
+   "text": "{\"notes\":[{\"question\":\"q\",\"answer\":\"a\"}]}",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "q",
+      "reading": "",
+      "back": "a",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "cards 不是数组：当成映射",
+   "text": "{\"cards\":{},\"other\":\"x\"}",
+   "fileName": "m.json",
+   "expected": {
+    "cards": [
+     {
+      "front": "cards",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "other",
+      "reading": "",
+      "back": "x",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "m"
+   }
+  },
+  {
+   "name": "空对象",
+   "text": "{}",
+   "fileName": "empty.json",
+   "expected": {
+    "cards": [],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "empty"
+   }
+  },
+  {
+   "name": "音调",
+   "text": "[{\"front\":\"務める\",\"accent\":3},{\"front\":\"x\",\"accent\":\"3，0\"},{\"front\":\"y\",\"accent\":[3,0]},{\"front\":\"z\",\"accent\":\"1.5\"},{\"front\":\"w\",\"Accent\":\"2\"},{\"front\":\"v\",\"accent\":\" 0 , 0 \"}]",
+   "fileName": "a.json",
+   "expected": {
+    "cards": [
+     {
+      "front": "務める",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": "",
+      "accent": "3"
+     },
+     {
+      "front": "x",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": "",
+      "accent": "3,0"
+     },
+     {
+      "front": "y",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "z",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "w",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": "",
+      "accent": "2"
+     },
+     {
+      "front": "v",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": "",
+      "accent": "0"
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "a"
+   }
+  },
+  {
+   "name": "超长字段截断",
+   "text": "[{\"front\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"back\":\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\",\"reading\":\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\",\"example\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"note\":\"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+      "reading": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr…",
+      "back": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy…",
+      "example": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee…",
+      "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn…"
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "截断处是 emoji（整个留下）",
+   "text": "[{\"front\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa😀b\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "空白规整",
+   "text": "[{\"front\":\"  look  　 forward\\tto \",\"back\":\"line1\\n\\n\\n\\nline2   x\\t\\ty\",\"example\":\" nbsp \",\"note\":\" a \\n\\n\\n b \"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "look forward to",
+      "reading": "",
+      "back": "line1\n\nline2 x y",
+      "example": "nbsp",
+      "note": "a \n\n b"
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "单词后面的音标是读音",
+   "text": "[{\"front\":\"abandon\",\"back\":\"[əˈbændən] v. 放弃\"},{\"front\":\"take\",\"back\":\"/teɪk/ v. 拿\"},{\"front\":\"bad\",\"back\":\"[v.] 放弃\"},{\"front\":\"中文\",\"back\":\"[ab] x\"},{\"front\":\"x\",\"reading\":\"r\",\"back\":\"[ab] y\"},{\"front\":\"y\",\"back\":\"[ab]\"},{\"front\":\"z\",\"back\":\"[ab]\\n第二行\"},{\"front\":\"w\",\"back\":\"/a b/c/ d\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "abandon",
+      "reading": "[əˈbændən]",
+      "back": "v. 放弃",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "take",
+      "reading": "/teɪk/",
+      "back": "v. 拿",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "bad",
+      "reading": "",
+      "back": "[v.] 放弃",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "中文",
+      "reading": "",
+      "back": "[ab] x",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "x",
+      "reading": "r",
+      "back": "[ab] y",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "y",
+      "reading": "",
+      "back": "[ab]",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "z",
+      "reading": "[ab]",
+      "back": "第二行",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "w",
+      "reading": "",
+      "back": "/a b/c/ d",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "去重",
+   "text": "[{\"front\":\"a\",\"back\":\"1\"},{\"front\":\"a\",\"back\":\"1\"},{\"front\":\"a\",\"back\":\"2\"},{\"front\":\" a \",\"back\":\"1\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "a",
+      "reading": "",
+      "back": "1",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "a",
+      "reading": "",
+      "back": "2",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 2,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "只有背面",
+   "text": "[{\"back\":\"only back\"},{\"meaning\":\"m   m\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "only back",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "m m",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "数字键的顺序",
+   "text": "[{\"2\":\"two\",\"1\":\"one\",\"x\":\"ex\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "one",
+      "reading": "",
+      "back": "two",
+      "example": "",
+      "note": "ex"
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "映射里的数字键",
+   "text": "{\"10\":\"ten\",\"9\":\"nine\",\"b\":\"bee\",\"01\":\"zero-one\"}",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "9",
+      "reading": "",
+      "back": "nine",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "10",
+      "reading": "",
+      "back": "ten",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "b",
+      "reading": "",
+      "back": "bee",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "01",
+      "reading": "",
+      "back": "zero-one",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "嵌套对象拍平",
+   "text": "[{\"word\":{\"a\":1,\"b\":[2,3]},\"meaning\":true}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "1 2；3",
+      "reading": "",
+      "back": "true",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "数字",
+   "text": "[1, 2.5, 1e21, -0, 12345678901234567890, 1e-7, 0.000001, 123456789012345680000, -1.5e-10]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "1",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "2.5",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "1e+21",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "0",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "12345678901234567000",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "1e-7",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "0.000001",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "123456789012345680000",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "-1.5e-10",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "布尔值和 null",
+   "text": "[true, null, false, \"x\"]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "x",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "顶层是字符串",
+   "text": "\"hello\"",
+   "fileName": "a.json",
+   "expected": {
+    "cards": [],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "a"
+   }
+  },
+  {
+   "name": "顶层是数字",
+   "text": "42",
+   "fileName": "n.json",
+   "expected": {
+    "cards": [],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "n"
+   }
+  },
+  {
+   "name": "顶层是 null",
+   "text": "null",
+   "fileName": "null.json",
+   "expected": {
+    "cards": [],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "null"
+   }
+  },
+  {
+   "name": "CRLF",
+   "text": "[\r\n{\"front\":\"a\"}\r\n]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "a",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "BOM",
+   "text": "﻿[{\"front\":\"a\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "a",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "开头有空白",
+   "text": "  \n [ \"x\" ]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "x",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "重复的键",
+   "text": "[{\"front\":\"a\",\"front\":\"b\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "b",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "大小写不同的键",
+   "text": "[{\"Word\":\"A\",\"word\":\"B\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "B",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "认不出时丢掉序号列",
+   "text": "[{\"id\":5,\"no\":3,\"foo\":\"F\",\"bar\":\"B\",\"baz\":\"Z\",\"qux\":\"Q\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "F",
+      "reading": "",
+      "back": "B",
+      "example": "",
+      "note": "Z"
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "只有词性",
+   "text": "[{\"word\":\"x\",\"pos\":\"n.\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "x",
+      "reading": "",
+      "back": "n.",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "空串、null 的字段不算",
+   "text": "[{\"front\":\"a\",\"back\":\"\",\"meaning\":\"m\",\"note\":null,\"memo\":\"mm\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "a",
+      "reading": "",
+      "back": "m",
+      "example": "",
+      "note": "mm"
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "键名大写、带空白",
+   "text": "[{\"WORD\":\"x\"},{\" Meaning \":\"m\",\"Term\":\"t\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "x",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "t",
+      "reading": "",
+      "back": "m",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "例句多行",
+   "text": "[{\"front\":\"a\",\"example\":\"l1\\n\\n\\n\\nl2\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "a",
+      "reading": "",
+      "back": "",
+      "example": "l1\n\nl2",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "从对象里取不到正面、背面用剩下的",
+   "text": "[{\"reading\":\"よみ\",\"foo\":\"F\",\"meaning\":\"M\",\"bar\":\"B\"}]",
+   "fileName": "",
+   "expected": {
+    "cards": [
+     {
+      "front": "F",
+      "reading": "よみ",
+      "back": "M",
+      "example": "",
+      "note": "B"
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "文件名的几种写法",
+   "text": "[\"x\"]",
+   "fileName": "a.b.c.json",
+   "expected": {
+    "cards": [
+     {
+      "front": "x",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "a.b.c"
+   }
+  },
+  {
+   "name": "文件名只有扩展名",
+   "text": "[\"x\"]",
+   "fileName": ".json",
+   "expected": {
+    "cards": [
+     {
+      "front": "x",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": ""
+   }
+  },
+  {
+   "name": "导出再导入",
+   "text": "{\n  \"app\": \"while-reader\",\n  \"version\": 1,\n  \"name\": \"我的词库\",\n  \"cards\": [\n    {\n      \"front\": \"take off\",\n      \"reading\": \"\",\n      \"back\": \"起飞, 脱下\",\n      \"example\": \"\",\n      \"note\": \"多行\\n备注\"\n    },\n    {\n      \"front\": \"\\\"引号\\\"\",\n      \"reading\": \"\",\n      \"back\": \"\",\n      \"example\": \"\",\n      \"note\": \"\"\n    },\n    {\n      \"front\": \"見透かす\",\n      \"reading\": \"みすかす\",\n      \"back\": \"看透，看穿\",\n      \"example\": \"相手の考えを見透かす。/看穿对方的想法。\",\n      \"note\": \"他动词\",\n      \"accent\": \"0\"\n    }\n  ]\n}",
+   "fileName": "x.json",
+   "expected": {
+    "cards": [
+     {
+      "front": "take off",
+      "reading": "",
+      "back": "起飞, 脱下",
+      "example": "",
+      "note": "多行\n备注"
+     },
+     {
+      "front": "\"引号\"",
+      "reading": "",
+      "back": "",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "見透かす",
+      "reading": "みすかす",
+      "back": "看透，看穿",
+      "example": "相手の考えを見透かす。/看穿对方的想法。",
+      "note": "他动词",
+      "accent": "0"
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "我的词库"
+   }
+  },
+  {
+   "name": "不是 JSON（按文本猜）",
+   "text": "hello\tworld",
+   "fileName": "",
+   "expected": null
+  },
+  {
+   "name": "坏 JSON（按文本猜）",
+   "text": "{ bad",
+   "fileName": "bad.json",
+   "expected": null
+  },
+  {
+   "name": "开头不是括号的 JSON 没文件名（按文本猜）",
+   "text": "\"just text\"",
+   "fileName": "",
+   "expected": null
+  },
+  {
+   "name": "示例词库 english-words.json",
+   "sample": "english-words.json",
+   "fileName": "english-words.json",
+   "expected": {
+    "cards": [
+     {
+      "front": "abandon",
+      "reading": "",
+      "back": "v. 放弃；抛弃",
+      "example": "abandon hope 放弃希望",
+      "note": ""
+     },
+     {
+      "front": "abstract",
+      "reading": "",
+      "back": "adj. 抽象的 n. 摘要",
+      "example": "an abstract concept 抽象概念",
+      "note": ""
+     },
+     {
+      "front": "accumulate",
+      "reading": "",
+      "back": "v. 积累；堆积",
+      "example": "accumulate wealth 积累财富",
+      "note": ""
+     },
+     {
+      "front": "acknowledge",
+      "reading": "",
+      "back": "v. 承认；致谢",
+      "example": "acknowledge a mistake 承认错误",
+      "note": ""
+     },
+     {
+      "front": "adequate",
+      "reading": "",
+      "back": "adj. 足够的；适当的",
+      "example": "adequate preparation 充分的准备",
+      "note": ""
+     },
+     {
+      "front": "advocate",
+      "reading": "",
+      "back": "v. 提倡；拥护 n. 倡导者",
+      "example": "advocate reform 倡导改革",
+      "note": ""
+     },
+     {
+      "front": "alternative",
+      "reading": "",
+      "back": "n. 替代方案 adj. 可替代的",
+      "example": "alternative energy 替代能源",
+      "note": ""
+     },
+     {
+      "front": "ambiguous",
+      "reading": "",
+      "back": "adj. 模棱两可的；含糊的",
+      "example": "an ambiguous answer 含糊的回答",
+      "note": ""
+     },
+     {
+      "front": "anticipate",
+      "reading": "",
+      "back": "v. 预期；预料",
+      "example": "anticipate problems 预见问题",
+      "note": ""
+     },
+     {
+      "front": "apparent",
+      "reading": "",
+      "back": "adj. 明显的；表面上的",
+      "example": "for no apparent reason 没有明显的理由",
+      "note": ""
+     },
+     {
+      "front": "arbitrary",
+      "reading": "",
+      "back": "adj. 任意的；武断的",
+      "example": "an arbitrary decision 武断的决定",
+      "note": ""
+     },
+     {
+      "front": "assess",
+      "reading": "",
+      "back": "v. 评估；估价",
+      "example": "assess the damage 评估损失",
+      "note": ""
+     },
+     {
+      "front": "assume",
+      "reading": "",
+      "back": "v. 假定；承担",
+      "example": "assume responsibility 承担责任",
+      "note": ""
+     },
+     {
+      "front": "attribute",
+      "reading": "",
+      "back": "v. 把…归因于 n. 属性",
+      "example": "attribute success to luck 把成功归因于运气",
+      "note": ""
+     },
+     {
+      "front": "bias",
+      "reading": "",
+      "back": "n. 偏见；偏好",
+      "example": "gender bias 性别偏见",
+      "note": ""
+     },
+     {
+      "front": "capacity",
+      "reading": "",
+      "back": "n. 容量；能力",
+      "example": "at full capacity 满负荷",
+      "note": ""
+     },
+     {
+      "front": "coherent",
+      "reading": "",
+      "back": "adj. 连贯的；条理清楚的",
+      "example": "a coherent argument 条理清晰的论证",
+      "note": ""
+     },
+     {
+      "front": "coincide",
+      "reading": "",
+      "back": "v. 同时发生；相符",
+      "example": "coincide with 与…一致",
+      "note": ""
+     },
+     {
+      "front": "compensate",
+      "reading": "",
+      "back": "v. 补偿；弥补",
+      "example": "compensate for the loss 弥补损失",
+      "note": ""
+     },
+     {
+      "front": "comprehensive",
+      "reading": "",
+      "back": "adj. 全面的；综合的",
+      "example": "a comprehensive review 全面的评述",
+      "note": ""
+     },
+     {
+      "front": "consensus",
+      "reading": "",
+      "back": "n. 共识；一致意见",
+      "example": "reach a consensus 达成共识",
+      "note": ""
+     },
+     {
+      "front": "consequence",
+      "reading": "",
+      "back": "n. 后果；结果",
+      "example": "as a consequence 因此",
+      "note": ""
+     },
+     {
+      "front": "constrain",
+      "reading": "",
+      "back": "v. 限制；约束",
+      "example": "be constrained by 受…限制",
+      "note": ""
+     },
+     {
+      "front": "contradict",
+      "reading": "",
+      "back": "v. 与…矛盾；反驳",
+      "example": "contradict oneself 自相矛盾",
+      "note": ""
+     },
+     {
+      "front": "controversial",
+      "reading": "",
+      "back": "adj. 有争议的",
+      "example": "a controversial issue 有争议的问题",
+      "note": ""
+     },
+     {
+      "front": "crucial",
+      "reading": "",
+      "back": "adj. 至关重要的",
+      "example": "play a crucial role 起关键作用",
+      "note": ""
+     },
+     {
+      "front": "deliberate",
+      "reading": "",
+      "back": "adj. 故意的；深思熟虑的 v. 仔细考虑",
+      "example": "a deliberate attempt 蓄意的企图",
+      "note": ""
+     },
+     {
+      "front": "derive",
+      "reading": "",
+      "back": "v. 获得；源自",
+      "example": "derive from 源自",
+      "note": ""
+     },
+     {
+      "front": "distinct",
+      "reading": "",
+      "back": "adj. 明显的；截然不同的",
+      "example": "be distinct from 与…不同",
+      "note": ""
+     },
+     {
+      "front": "diverse",
+      "reading": "",
+      "back": "adj. 多种多样的",
+      "example": "diverse cultures 多元文化",
+      "note": ""
+     },
+     {
+      "front": "dominant",
+      "reading": "",
+      "back": "adj. 占主导地位的",
+      "example": "a dominant position 主导地位",
+      "note": ""
+     },
+     {
+      "front": "eliminate",
+      "reading": "",
+      "back": "v. 消除；淘汰",
+      "example": "eliminate poverty 消除贫困",
+      "note": ""
+     },
+     {
+      "front": "emerge",
+      "reading": "",
+      "back": "v. 浮现；出现",
+      "example": "emerge from 从…中出现",
+      "note": ""
+     },
+     {
+      "front": "emphasize",
+      "reading": "",
+      "back": "v. 强调；着重",
+      "example": "emphasize the importance 强调重要性",
+      "note": ""
+     },
+     {
+      "front": "enhance",
+      "reading": "",
+      "back": "v. 提高；增强",
+      "example": "enhance efficiency 提高效率",
+      "note": ""
+     },
+     {
+      "front": "evaluate",
+      "reading": "",
+      "back": "v. 评价；评估",
+      "example": "evaluate the results 评估结果",
+      "note": ""
+     },
+     {
+      "front": "explicit",
+      "reading": "",
+      "back": "adj. 明确的；清楚的",
+      "example": "explicit instructions 明确的指示",
+      "note": ""
+     },
+     {
+      "front": "facilitate",
+      "reading": "",
+      "back": "v. 促进；使便利",
+      "example": "facilitate communication 促进交流",
+      "note": ""
+     },
+     {
+      "front": "fluctuate",
+      "reading": "",
+      "back": "v. 波动；起伏",
+      "example": "prices fluctuate 价格波动",
+      "note": ""
+     },
+     {
+      "front": "fundamental",
+      "reading": "",
+      "back": "adj. 基本的；根本的",
+      "example": "a fundamental change 根本性的变化",
+      "note": ""
+     },
+     {
+      "front": "hypothesis",
+      "reading": "",
+      "back": "n. 假设；假说",
+      "example": "test a hypothesis 检验假设",
+      "note": ""
+     },
+     {
+      "front": "implement",
+      "reading": "",
+      "back": "v. 实施；执行",
+      "example": "implement a policy 实施政策",
+      "note": ""
+     },
+     {
+      "front": "implicit",
+      "reading": "",
+      "back": "adj. 含蓄的；不言明的",
+      "example": "implicit meaning 言外之意",
+      "note": ""
+     },
+     {
+      "front": "inevitable",
+      "reading": "",
+      "back": "adj. 不可避免的",
+      "example": "an inevitable result 必然结果",
+      "note": ""
+     },
+     {
+      "front": "inherent",
+      "reading": "",
+      "back": "adj. 固有的；内在的",
+      "example": "inherent risk 固有风险",
+      "note": ""
+     },
+     {
+      "front": "initiative",
+      "reading": "",
+      "back": "n. 主动性；倡议",
+      "example": "take the initiative 采取主动",
+      "note": ""
+     },
+     {
+      "front": "integrate",
+      "reading": "",
+      "back": "v. 整合；使融入",
+      "example": "integrate into society 融入社会",
+      "note": ""
+     },
+     {
+      "front": "interpret",
+      "reading": "",
+      "back": "v. 解释；口译",
+      "example": "interpret the data 解读数据",
+      "note": ""
+     },
+     {
+      "front": "legitimate",
+      "reading": "",
+      "back": "adj. 合法的；正当的",
+      "example": "a legitimate reason 正当理由",
+      "note": ""
+     },
+     {
+      "front": "maintain",
+      "reading": "",
+      "back": "v. 维持；主张",
+      "example": "maintain a balance 保持平衡",
+      "note": ""
+     },
+     {
+      "front": "notion",
+      "reading": "",
+      "back": "n. 概念；观念",
+      "example": "a vague notion 模糊的概念",
+      "note": ""
+     },
+     {
+      "front": "obscure",
+      "reading": "",
+      "back": "adj. 晦涩的；不出名的 v. 使模糊",
+      "example": "an obscure poet 不出名的诗人",
+      "note": ""
+     },
+     {
+      "front": "perceive",
+      "reading": "",
+      "back": "v. 感知；认为",
+      "example": "be perceived as 被视为",
+      "note": ""
+     },
+     {
+      "front": "persistent",
+      "reading": "",
+      "back": "adj. 坚持不懈的；持续的",
+      "example": "persistent effort 不懈的努力",
+      "note": ""
+     },
+     {
+      "front": "preliminary",
+      "reading": "",
+      "back": "adj. 初步的；预备的",
+      "example": "preliminary results 初步结果",
+      "note": ""
+     },
+     {
+      "front": "prevail",
+      "reading": "",
+      "back": "v. 盛行；占上风",
+      "example": "prevail over 胜过",
+      "note": ""
+     },
+     {
+      "front": "profound",
+      "reading": "",
+      "back": "adj. 深远的；深刻的",
+      "example": "a profound impact 深远的影响",
+      "note": ""
+     },
+     {
+      "front": "reinforce",
+      "reading": "",
+      "back": "v. 加强；强化",
+      "example": "reinforce the idea 强化这一观点",
+      "note": ""
+     },
+     {
+      "front": "reluctant",
+      "reading": "",
+      "back": "adj. 不情愿的",
+      "example": "be reluctant to do 不愿做某事",
+      "note": ""
+     },
+     {
+      "front": "subtle",
+      "reading": "",
+      "back": "adj. 微妙的；细微的",
+      "example": "a subtle difference 细微的差别",
+      "note": ""
+     },
+     {
+      "front": "sustain",
+      "reading": "",
+      "back": "v. 维持；支撑",
+      "example": "sustain growth 维持增长",
+      "note": ""
+     },
+     {
+      "front": "undermine",
+      "reading": "",
+      "back": "v. 削弱；暗中破坏",
+      "example": "undermine confidence 动摇信心",
+      "note": ""
+     },
+     {
+      "front": "vulnerable",
+      "reading": "",
+      "back": "adj. 脆弱的；易受伤害的",
+      "example": "be vulnerable to 易受…影响",
+      "note": ""
+     },
+     {
+      "front": "whereas",
+      "reading": "",
+      "back": "conj. 然而；鉴于",
+      "example": "…, whereas others disagree …，而其他人不同意",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "示例 · 考研英语核心词"
+   }
+  },
+  {
+   "name": "示例词库 knowledge.json",
+   "sample": "knowledge.json",
+   "fileName": "knowledge.json",
+   "expected": {
+    "cards": [
+     {
+      "front": "艾宾浩斯遗忘曲线",
+      "reading": "",
+      "back": "遗忘先快后慢：刚学完忘得最快，之后逐渐变缓，所以要趁早复习",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "间隔重复",
+      "reading": "",
+      "back": "把复习安排在快要忘记的时候，间隔逐次拉长，记得最牢",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "费曼学习法",
+      "reading": "",
+      "back": "用自己的话把知识讲给外行听，讲不清的地方就是没懂的地方",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "曝光效应",
+      "reading": "",
+      "back": "对一样东西见得越多，就越觉得熟悉、越有好感",
+      "example": "",
+      "note": "也叫多看效应，“混个脸熟”说的就是它"
+     },
+     {
+      "front": "帕累托法则",
+      "reading": "",
+      "back": "约 80% 的结果来自 20% 的原因",
+      "example": "",
+      "note": "也叫二八定律"
+     },
+     {
+      "front": "机会成本",
+      "reading": "",
+      "back": "为了得到某样东西而放弃的其他选择里，价值最高的那一个",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "沉没成本",
+      "reading": "",
+      "back": "已经付出且无法收回的成本，做决定时不应再考虑它",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "幸存者偏差",
+      "reading": "",
+      "back": "只看到被筛选后留下来的样本，忽略了被淘汰的那部分",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "奥卡姆剃刀",
+      "reading": "",
+      "back": "如无必要，勿增实体：解释力相当时，优先选更简单的假设",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "墨菲定律",
+      "reading": "",
+      "back": "凡是可能出错的事，终究会出错",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "边际效用递减",
+      "reading": "",
+      "back": "同一样东西消费得越多，每多一份带来的满足感越少",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "勾股定理",
+      "reading": "",
+      "back": "直角三角形两直角边的平方和等于斜边的平方：a² + b² = c²",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "牛顿第二定律",
+      "reading": "",
+      "back": "F = ma：加速度与合外力成正比，与质量成反比",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "光速",
+      "reading": "",
+      "back": "真空中约 3×10⁸ m/s",
+      "example": "",
+      "note": "精确值 299 792 458 m/s"
+     },
+     {
+      "front": "光合作用",
+      "reading": "",
+      "back": "6CO₂ + 6H₂O →（光能）C₆H₁₂O₆ + 6O₂",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "DNA 的四种碱基",
+      "reading": "",
+      "back": "A 腺嘌呤、T 胸腺嘧啶、G 鸟嘌呤、C 胞嘧啶",
+      "example": "",
+      "note": "配对规则：A 配 T，G 配 C"
+     },
+     {
+      "front": "TCP 三次握手",
+      "reading": "",
+      "back": "SYN → SYN+ACK → ACK，确认双方收发能力并同步初始序列号",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "进程与线程",
+      "reading": "",
+      "back": "进程是资源分配的基本单位，线程是 CPU 调度的基本单位",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "HTTP 404 / 500",
+      "reading": "",
+      "back": "404：请求的资源不存在；500：服务器内部错误",
+      "example": "",
+      "note": "4xx 是客户端的问题，5xx 是服务端的问题"
+     },
+     {
+      "front": "二分查找",
+      "reading": "",
+      "back": "每次排除一半，时间复杂度 O(log n)，前提是数据有序",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "大 O 记号",
+      "reading": "",
+      "back": "描述算法耗时或占用空间随输入规模增长的上界",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "复利",
+      "reading": "",
+      "back": "利息计入本金再生息：本息和 = 本金 ×（1 + 利率）ⁿ",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "通货膨胀",
+      "reading": "",
+      "back": "物价总水平持续上涨，同样的钱能买到的东西变少",
+      "example": "",
+      "note": ""
+     },
+     {
+      "front": "文艺复兴",
+      "reading": "",
+      "back": "14–17 世纪始于意大利的思想文化运动，核心是人文主义",
+      "example": "",
+      "note": ""
+     }
+    ],
+    "format": "json",
+    "delimiter": null,
+    "duplicates": 0,
+    "truncated": false,
+    "deckName": "示例 · 知识点卡片"
+   }
+  }
+ ],
+ "exports": {
+  "cards": [
+   {
+    "front": "take off",
+    "reading": "",
+    "back": "起飞, 脱下",
+    "example": "",
+    "note": "多行\n备注"
+   },
+   {
+    "front": "\"引号\"",
+    "reading": "r,",
+    "back": "a\rb",
+    "example": "",
+    "note": ""
+   },
+   {
+    "front": "見透かす",
+    "reading": "みすかす",
+    "back": "看透，看穿",
+    "example": "x",
+    "note": "他动词",
+    "accent": "3,0"
+   },
+   {
+    "front": "plain",
+    "reading": "",
+    "back": "",
+    "example": "",
+    "note": "",
+    "accent": ""
+   }
+  ],
+  "csv": "﻿front,reading,back,example,note\r\ntake off,,\"起飞, 脱下\",,\"多行\n备注\"\r\n\"\"\"引号\"\"\",\"r,\",\"a\rb\",,\r\n見透かす,みすかす,看透，看穿,x,他动词\r\nplain,,,,\r\n",
+  "json": "{\n  \"app\": \"while-reader\",\n  \"version\": 1,\n  \"name\": \"词库 \\\"名\\\"\",\n  \"cards\": [\n    {\n      \"front\": \"take off\",\n      \"reading\": \"\",\n      \"back\": \"起飞, 脱下\",\n      \"example\": \"\",\n      \"note\": \"多行\\n备注\"\n    },\n    {\n      \"front\": \"\\\"引号\\\"\",\n      \"reading\": \"r,\",\n      \"back\": \"a\\rb\",\n      \"example\": \"\",\n      \"note\": \"\"\n    },\n    {\n      \"front\": \"見透かす\",\n      \"reading\": \"みすかす\",\n      \"back\": \"看透，看穿\",\n      \"example\": \"x\",\n      \"note\": \"他动词\",\n      \"accent\": \"3,0\"\n    },\n    {\n      \"front\": \"plain\",\n      \"reading\": \"\",\n      \"back\": \"\",\n      \"example\": \"\",\n      \"note\": \"\"\n    }\n  ]\n}",
+  "emptyCsv": "﻿front,reading,back,example,note\r\n",
+  "emptyJson": "{\n  \"app\": \"while-reader\",\n  \"version\": 1,\n  \"name\": \"\",\n  \"cards\": []\n}"
+ }
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "local",
+  "description": "自己的页面（管理窗口、弹幕层、卡片、朗读窗口）。每个调用在 Rust 那头还会按窗口再核对一遍",
+  "windows": ["manager", "overlay-*", "card", "speech"],
+  "permissions": ["allow-ipc", "allow-read-xlsx", "allow-pdf-asset", "allow-import-book", "allow-dev-log", "allow-dev-result"]
+}

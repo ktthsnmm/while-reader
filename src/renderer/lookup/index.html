@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; connect-src ipc: http://ipc.localhost; script-src 'self'; style-src 'self'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>While Reader 查词</title>
+    <!-- 配色要在第一次画出来之前定好，不然会先闪一下别的颜色（见 theme.js） -->
+    <script src="./theme.js"></script>
+    <link rel="stylesheet" href="./lookup.css" />
+  </head>
+  <body>
+    <div id="reader"></div>
+    <script type="module" src="./lookup.js"></script>
+  </body>
+</html>

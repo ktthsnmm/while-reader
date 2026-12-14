@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "src-tauri"]
+
+[workspace.package]
+edition = "2021"
+version = "0.8.0"
+license = "MIT"
+
+[profile.release]
+# 小一点：安装包里只有这一个可执行文件
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "unwind"
+strip = true

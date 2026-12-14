@@ -1,0 +1,57 @@
+{
+  "app": "while-reader",
+  "version": 1,
+  "name": "Sample · Japanese phrases",
+  "cards": [
+    {
+      "front": "いただきます",
+      "reading": "itadakimasu",
+      "back": "said before eating — \"I humbly receive\""
+    },
+    {
+      "front": "お疲れ様です",
+      "reading": "otsukaresama desu",
+      "back": "thanks for your hard work (greeting among coworkers)"
+    },
+    {
+      "front": "よろしくお願いします",
+      "reading": "yoroshiku onegaishimasu",
+      "back": "please treat me well / I'm counting on you"
+    },
+    {
+      "front": "すみません",
+      "reading": "sumimasen",
+      "back": "excuse me; sorry; thank you (for trouble)"
+    },
+    {
+      "front": "お先に失礼します",
+      "reading": "osaki ni shitsurei shimasu",
+      "back": "excuse me for leaving first"
+    },
+    {
+      "front": "ただいま / おかえり",
+      "reading": "tadaima / okaeri",
+      "back": "I'm home / welcome back"
+    },
+    {
+      "front": "気をつけて",
+      "reading": "ki o tsukete",
+      "back": "take care"
+    },
+    {
+      "front": "なるほど",
+      "reading": "naruhodo",
+      "back": "I see; that makes sense"
+    },
+    {
+      "front": "さすが",
+      "reading": "sasuga",
+      "back": "as expected (of you); impressive"
+    },
+    {
+      "front": "仕方がない",
+      "reading": "shikata ga nai",
+      "back": "it can't be helped"
+    }
+  ]
+}

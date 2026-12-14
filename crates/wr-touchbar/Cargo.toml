@@ -1,0 +1,74 @@
+[package]
+name = "wr-touchbar"
+description = "While Reader 的 Touch Bar 弹幕小助手：用系统级 Touch Bar 接口把弹幕飘在 Touch Bar 上（标准输入 / 输出一行一条 JSON）"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+# 只在 macOS 上有用；别的系统上编出来的程序一启动就报 unsupported
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+objc2 = { version = "0.6", features = ["exception"] }
+dispatch2 = { version = "0.3", default-features = false, features = ["std", "objc2"] }
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "objc2", "CFAttributedString", "CFCGTypes"] }
+objc2-core-graphics = { version = "0.3", default-features = false, features = ["std", "objc2", "CGColor"] }
+objc2-core-text = { version = "0.3", default-features = false, features = ["std", "objc2", "CTLine", "CTStringAttributes"] }
+objc2-foundation = { version = "0.3", default-features = false, features = [
+  "std",
+  "objc2-core-foundation",
+  "NSArray",
+  "NSAttributedString",
+  "NSData",
+  "NSDictionary",
+  "NSDistributedNotificationCenter",
+  "NSEnumerator",
+  "NSError",
+  "NSException",
+  "NSGeometry",
+  "NSJSONSerialization",
+  "NSKeyValueObserving",
+  "NSNotification",
+  "NSNull",
+  "NSObjCRuntime",
+  "NSObject",
+  "NSRange",
+  "NSScanner",
+  "NSSet",
+  "NSString",
+  "NSValue",
+] }
+objc2-quartz-core = { version = "0.3", default-features = false, features = [
+  "std",
+  "objc2-core-foundation",
+  "CAAnimation",
+  "CABase",
+  "CALayer",
+  "CAMediaTiming",
+  "CAMediaTimingFunction",
+  "CATextLayer",
+  "CATransaction",
+] }
+objc2-app-kit = { version = "0.3", default-features = false, features = [
+  "std",
+  "objc2-core-foundation",
+  "objc2-core-graphics",
+  "objc2-quartz-core",
+  "NSAccessibilityConstants",
+  "NSAccessibilityProtocols",
+  "NSApplication",
+  "NSButton",
+  "NSColor",
+  "NSControl",
+  "NSCustomTouchBarItem",
+  "NSEvent",
+  "NSFont",
+  "NSFontDescriptor",
+  "NSLayoutConstraint",
+  "NSResponder",
+  "NSRunningApplication",
+  "NSTouch",
+  "NSTouchBar",
+  "NSTouchBarItem",
+  "NSView",
+  "NSWindow",
+] }

@@ -1,0 +1,25 @@
+{
+  "name": "while-reader",
+  "productName": "While Reader",
+  "version": "0.8.0",
+  "description": "弹幕背词：让要背的单词和知识点像弹幕一样从桌面上飘过，发呆时瞟一眼就能混个脸熟",
+  "author": "lettherebe",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tauri dev",
+    "test": "node --test && cargo test --workspace",
+    "e2e": "node scripts/e2e.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "build": "tauri build",
+    "release": "scripts/release-mac.sh"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@tauri-apps/cli": "^2.12.4"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.3.289"
+  }
+}
