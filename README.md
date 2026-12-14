@@ -12,7 +12,7 @@
 免费 · 背词查词都不联网 · 不用注册<br>
 <sub>macOS 11 及以上 · Apple 芯片（M1 及更新） · 苹果公证过，双击就能打开</sub>
 
-[English](README.en.md) · [官网](https://lettherebe.io/zh-cn/while-reader/) · [完整说明](docs/GUIDE.md) · [更新记录](https://github.com/KTTHSNMM/while-reader/releases)
+[English](README.en.md) · [官网](https://lettherebe.io/zh-cn/while-reader/) · [完整说明](docs/GUIDE.md) · [更新记录](https://github.com/KTTHSNMM/while-reader/releases) · [支持作者 ☕](#支持作者)
 
 <br>
 
@@ -123,6 +123,15 @@
 一行一条的单词表、CSV / TSV、Excel（.xlsx）、能选中文字的 PDF、Markdown、问答格式、JSON、Anki 导出的纯文本，也可以直接粘贴。格式说明见 [完整说明](docs/GUIDE.md#导入格式)。
 
 </details>
+
+## 支持作者
+
+While Reader 免费、不联网、没有广告。觉得有用的话，可以请作者喝杯咖啡 ☕
+
+<a href="https://afdian.com/a/abac12333"><img src="https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E6%94%AF%E6%8C%81%E4%BD%9C%E8%80%85-946ce6?style=for-the-badge" alt="在爱发电支持作者"></a>
+<a href="https://ko-fi.com/lettherebe"><img src="https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white" alt="在 Ko-fi 支持作者"></a>
+
+爱发电可以用支付宝、微信；Ko-fi 可以用银行卡、PayPal。
 
 ## 从源码运行
 

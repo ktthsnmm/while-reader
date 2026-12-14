@@ -12,7 +12,7 @@ No study sessions. Glance at them between tasks, and they slowly become familiar
 Free · Works offline · No account<br>
 <sub>macOS 11 or later · Apple silicon (M1 and newer) · Notarized by Apple</sub>
 
-[中文](README.md) · [Website](https://lettherebe.io/en/while-reader/) · [Release notes](https://github.com/KTTHSNMM/while-reader/releases)
+[中文](README.md) · [Website](https://lettherebe.io/en/while-reader/) · [Release notes](https://github.com/KTTHSNMM/while-reader/releases) · [Support ☕](#support-while-reader)
 
 <br>
 
@@ -123,6 +123,12 @@ The current build is for Apple silicon Macs running macOS 11 or later. There’s
 One-per-line word lists, CSV/TSV, Excel (.xlsx), PDFs with selectable text, Markdown, Q&A text, JSON and Anki plain-text exports, or just paste. Details are in the [full guide](docs/GUIDE.md#导入格式) (Chinese).
 
 </details>
+
+## Support While Reader
+
+While Reader is free, offline and ad-free. If it helps you, you can buy the author a coffee ☕
+
+<a href="https://ko-fi.com/lettherebe"><img src="https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support on Ko-fi"></a>
 
 ## Run from source
 

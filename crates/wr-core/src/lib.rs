@@ -10,6 +10,7 @@ pub mod defaults;
 pub mod pace;
 pub mod pitch;
 pub mod store;
+pub mod support;
 
 // 朗读文本、书的正文
 pub mod book_text;

@@ -196,6 +196,12 @@ impl Core {
             Item::Separator,
             Item::Action("tray:decks".into(), tr("词库管理…", "Manage decks…").into(), None),
             Item::Action("tray:settings".into(), tr("设置…", "Settings…").into(), None),
+        ]);
+        // 支持作者：地址填了才有这一项（见 wr_core::support）
+        if wr_core::support::preferred(wr_core::i18n::is_en()).is_some() {
+            items.push(Item::Action("tray:support".into(), tr("支持作者 ☕…", "Support While Reader ☕…").into(), None));
+        }
+        items.extend([
             Item::Separator,
             Item::Action("tray:restart".into(), tr("重新启动", "Restart").into(), None),
             Item::Action("tray:quit".into(), tr("退出 While Reader", "Quit While Reader").into(), None),
@@ -286,6 +292,13 @@ impl Core {
             "decks" => self.show_manager(Some("decks".into())),
             "settings" => self.show_manager(Some("settings".into())),
             "update" => self.update_prompt(),
+            "support" => {
+                if let Some(url) = wr_core::support::preferred(wr_core::i18n::is_en()) {
+                    if let Err(err) = crate::lookup::open_link(url, true) {
+                        eprintln!("[support] 打不开 {url}: {err}");
+                    }
+                }
+            }
             "restart" => self.restart(None),
             "quit" => self.quit(),
             "book-toggle" => {

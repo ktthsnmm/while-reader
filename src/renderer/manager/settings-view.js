@@ -1611,6 +1611,22 @@ export function mountSettingsView(root, ctx) {
         ),
         keywords: 'version update about check 版本 更新 关于',
       }),
+      // 支持作者：只显示填了地址的（中文界面爱发电在前，英文界面只给 Ko-fi，爱发电对英文用户没用）
+      ...(env.support?.afdian || env.support?.kofi
+        ? [
+            settingRow({
+              title: L('支持作者', 'Support While Reader'),
+              desc: L('While Reader 免费、不联网、没有广告。觉得有用的话，可以请作者喝杯咖啡 ☕', 'While Reader is free, offline and ad-free. If it helps you, you can buy the author a coffee ☕'),
+              control: h(
+                'span',
+                { class: 'member-control' },
+                (!IS_EN || !env.support.kofi) && env.support.afdian ? button(L('爱发电', 'Afdian'), { kind: 'primary', onClick: () => ctx.api.openSupport('afdian') }) : null,
+                env.support.kofi ? button('Ko-fi', { kind: IS_EN || !env.support.afdian ? 'primary' : undefined, onClick: () => ctx.api.openSupport('kofi') }) : null,
+              ),
+              keywords: 'support donate sponsor tip coffee kofi afdian 支持 捐助 赞助 打赏 爱发电 咖啡',
+            }),
+          ]
+        : []),
     ],
   });
 

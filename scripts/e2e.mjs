@@ -903,6 +903,9 @@ sections.lookup = async () => {
       () => page(`const el = [...document.querySelectorAll('.segmented')].find((e) => e.textContent.includes('在线语音')); return el ? { hidden: el.hidden || el.offsetParent === null } : null;`),
     );
     check(voicePicker?.hidden === true, '设置里看不到「在线语音」', voicePicker);
+    // 支持作者：中文界面爱发电在前、也有 Ko-fi
+    const support = await app.until(() => page(`const row = [...document.querySelectorAll('.set-row')].find((r) => r.textContent.includes('支持作者')); return row ? [...row.querySelectorAll('button')].map((b) => b.textContent.trim()).filter(Boolean) : null;`));
+    check(support?.join() === '爱发电,Ko-fi', '设置里有「支持作者」：爱发电、Ko-fi', support);
 
     await app.core('menu', 'tray:decks');
     await app.until(() => page('return !!window.api'));
@@ -1165,6 +1168,8 @@ sections.english = async () => {
     await app.core('menu', 'settings');
     const settingsText = await app.until(() => page(`const t = document.body.innerText; return t.includes('Floating words') ? t : null;`));
     check(settingsText && !/Membership/.test(settingsText), '设置里没有 Membership', settingsText?.slice(0, 120));
+    const support = await app.until(() => page(`const row = [...document.querySelectorAll('.set-row')].find((r) => r.textContent.includes('Support While Reader')); return row ? [...row.querySelectorAll('button')].map((b) => b.textContent.trim()).filter(Boolean) : null;`));
+    check(support?.join() === 'Ko-fi', '英文界面的「Support While Reader」只给 Ko-fi', support);
     await app.quit();
   } finally {
     app.kill();

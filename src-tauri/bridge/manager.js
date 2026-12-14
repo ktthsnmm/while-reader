@@ -6,7 +6,7 @@
     'deleteCards', 'setCardsState', 'exportDeck', 'revealFile', 'speakSample', 'speakCard', 'prepareSpeech', 'updateSettings',
     'snooze', 'resume', 'preview', 'suspendShortcut', 'openDataDir', 'restart', 'getBookChapter', 'updateBook', 'deleteBook',
     'readBook', 'readerControl', 'lookupStatus', 'openLookupPlayer', 'lookupExplain', 'lookupSave', 'lookupSaved', 'selectAccess',
-    'updateCheck', 'updateInstall',
+    'updateCheck', 'updateInstall', 'openSupport',
     'wordlistCatalog', 'addWordlist',
   ];
   const api = {};

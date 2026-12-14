@@ -513,6 +513,11 @@ impl Core {
                 "onlineVoice": crate::online_voice::available(),
                 // 这个版本会不会查更新（自己用的那一版、开发版不会）
                 "updates": self.update_enabled(),
+                // 「支持作者」：哪几个地址填了（设置页只显示填了的）
+                "support": {
+                    "afdian": wr_core::support::by_name("afdian").is_some(),
+                    "kofi": wr_core::support::by_name("kofi").is_some(),
+                },
             },
             // 有新版本时：{ version, notes, installing, error }；没有是 null
             "update": self.update_view(),

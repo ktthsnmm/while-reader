@@ -369,6 +369,11 @@ impl Core {
                 self.shortcuts_suspend(truthy(&arg(0)));
                 reply.ok(Value::Null);
             }
+            // 设置页「支持作者」的按钮：'afdian' | 'kofi'
+            "openSupport" => match wr_core::support::by_name(&str_arg(0)) {
+                Some(url) => reply.ok(crate::lookup::open_link(url, true).is_ok()),
+                None => reply.ok(false),
+            },
             "openDataDir" => {
                 let _ = std::fs::create_dir_all(&self.data_dir);
                 let _ = std::process::Command::new("/usr/bin/open").arg(&self.data_dir).spawn();
