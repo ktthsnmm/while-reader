@@ -86,6 +86,10 @@ impl Core {
         }
         match builder.build(&self.app) {
             Ok(tray) => {
+                // 自检隐身：菜单栏上不露图标（菜单的动作自检直接调，不靠点图标）
+                if crate::dev::invisible() {
+                    let _ = tray.set_visible(false);
+                }
                 self.tray.tray = Some(tray);
                 self.tray.icon_state = Some(running);
             }

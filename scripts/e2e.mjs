@@ -4,7 +4,7 @@
 // 怎么控制应用：开发版认环境变量 WR_DEV_EVAL（见 src-tauri/src/dev.rs）——往那个文件夹里放
 //   `<窗口>__<编号>.js`  在那个窗口里执行，脚本把结果交回 out/<编号>.json
 //   `core__<编号>.json`  让应用内部做一件事（读状态、点菜单、按快捷键、假装锁屏……）
-// 弹幕会真的出现在屏幕上（跑的时候别动鼠标）。
+// 默认隐身跑：窗口全透明、鼠标点击穿过去、不抢焦点，用户的屏幕上看不到（WR_VISIBLE=1 可以亲眼看着跑）。
 
 import { execFileSync, spawn } from 'node:child_process';
 import crypto from 'node:crypto';
@@ -19,6 +19,8 @@ import { makeXlsx } from './make-xlsx.mjs';
 const root = path.join(import.meta.dirname, '..');
 const exe = path.join(root, 'target', 'debug', 'while-reader');
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+/** 默认「隐身」跑（窗口全透明、不抢焦点，不占用户的屏幕）；想亲眼看着跑：WR_VISIBLE=1 npm run e2e */
+const VISIBLE = process.env.WR_VISIBLE === '1';
 
 // ───────────────────────── 结果 ─────────────────────────
 
@@ -61,7 +63,7 @@ class App {
     const log = fs.openSync(this.log, 'a');
     this.proc = spawn(exe, args, {
       cwd: root,
-      env: { ...process.env, WR_USER_DATA: this.data, WR_DEV_EVAL: this.dev, WR_TOUCHBAR: 'off', WR_DICT_FAKE: '{}', ...env },
+      env: { ...process.env, WR_USER_DATA: this.data, WR_DEV_EVAL: this.dev, WR_TOUCHBAR: 'off', WR_DICT_FAKE: '{}', WR_INVISIBLE: VISIBLE ? '' : '1', ...env },
       stdio: ['ignore', log, log],
     });
     this.exited = new Promise((resolve) => this.proc.once('exit', (code, signal) => resolve({ code, signal })));

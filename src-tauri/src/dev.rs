@@ -20,6 +20,25 @@ use crate::timers::Timer;
 
 const POLL_MS: u64 = 300;
 
+/// 自检时「隐身」（只在开发版）：环境变量 WR_INVISIBLE=1 时，所有窗口全透明、鼠标点击穿过去，
+/// 不抢焦点、不在 Dock 和菜单栏露面——自检照常跑，用户的屏幕上看不到（2026-12-19 用户要的：测试别占他的屏幕）。
+/// 给 GitHub 首页截图（scripts/readme/capture.mjs）时不能用它，那要真的画出来。
+pub fn invisible() -> bool {
+    cfg!(debug_assertions) && std::env::var("WR_INVISIBLE").is_ok_and(|v| v == "1")
+}
+
+/// 隐身模式：每隔一小会儿把所有窗口（包括刚建、还没显示的）设成全透明、鼠标穿透
+pub fn start_invisible(app: &tauri::AppHandle) {
+    if !invisible() {
+        return;
+    }
+    let app = app.clone();
+    let _ = std::thread::Builder::new().name("invisible".into()).spawn(move || loop {
+        crate::mac::on_main(&app, |mtm| crate::mac::make_windows_invisible(mtm));
+        std::thread::sleep(std::time::Duration::from_millis(30));
+    });
+}
+
 fn dev_dir() -> Option<PathBuf> {
     if !cfg!(debug_assertions) {
         return None;

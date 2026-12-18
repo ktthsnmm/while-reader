@@ -131,7 +131,7 @@ While Reader 免费、不联网、没有广告。觉得有用的话，可以请�
 <a href="https://afdian.com/a/abac12333"><img src="https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E6%94%AF%E6%8C%81%E4%BD%9C%E8%80%85-946ce6?style=for-the-badge" alt="在爱发电支持作者"></a>
 <a href="https://ko-fi.com/lettherebe"><img src="https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white" alt="在 Ko-fi 支持作者"></a>
 
-爱发电可以用支付宝、微信；Ko-fi 可以用银行卡、PayPal。
+爱发电可以用支付宝、微信；Ko-fi 可以用银行卡、PayPal。应用菜单栏和「设置 → 数据与关于」里也有入口。
 
 ## 从源码运行
 

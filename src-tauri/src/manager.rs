@@ -38,7 +38,9 @@ impl Core {
                 let _ = win.unminimize();
             }
             let _ = win.show();
-            let _ = win.set_focus();
+            if !crate::dev::invisible() {
+                let _ = win.set_focus();
+            }
             if let Some(view) = view {
                 self.manager_send(serde_json::json!({ "type": "navigate", "view": view }));
             }
@@ -46,7 +48,10 @@ impl Core {
         }
         self.manager.pending_view = view;
         self.timers.clear(&Timer::DockHide);
-        let _ = self.app.set_activation_policy(ActivationPolicy::Regular);
+        // 自检隐身时不出 Dock 图标、不把应用切到前台
+        if !crate::dev::invisible() {
+            let _ = self.app.set_activation_policy(ActivationPolicy::Regular);
+        }
 
         let lookup_tx = self.tx.clone();
         let lookup_origin = crate::lookup::lookup_origin();
@@ -75,7 +80,9 @@ impl Core {
             .on_page_load(|win, payload| {
                 if payload.event() == PageLoadEvent::Finished {
                     let _ = win.show();
-                    let _ = win.set_focus();
+                    if !crate::dev::invisible() {
+                        let _ = win.set_focus();
+                    }
                 }
             })
             .build();

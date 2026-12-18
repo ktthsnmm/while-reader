@@ -2,6 +2,7 @@
 // 所有用户内容都通过 textContent 写入，不拼 HTML。
 
 import { IS_EN, L } from '../../shared/i18n.js';
+import { createPressHistory, createResetUndo } from './press-history.js';
 
 /**
  * @param {string} tag
@@ -314,6 +315,7 @@ export function toast(message, { kind = 'info', action, duration = 3200 } = {}) 
   }
   toastHost.append(el);
   setTimeout(() => el.remove(), action ? Math.max(duration, 6000) : duration);
+  return el;
 }
 
 // ───────────────────────── 表单控件 ─────────────────────────
@@ -369,7 +371,7 @@ export function segmented(options, value, onChange) {
 
 /**
  * 带数值显示的滑块。拖动过程中持续回调 onInput。
- * 双击滑块可恢复默认值（传入 defaultValue 时）。
+ * 双击滑块可恢复默认值（传入 defaultValue 时），并弹带「撤销」的提示条。
  * @param {{ min: number, max: number, step?: number, value: number, defaultValue?: number, format: (v: number) => string, onInput: (v: number) => void, label: string }} options
  */
 export function slider({ min, max, step = 1, value, defaultValue, format, onInput, label }) {
@@ -383,19 +385,42 @@ export function slider({ min, max, step = 1, value, defaultValue, format, onInpu
     'aria-label': label,
     title: defaultValue != null ? L('双击滑块恢复默认', 'Double-click to reset to default') : undefined,
     onInput: () => {
+      // 恢复默认后又动了滑块：提示条里的撤销作废并收起，免得把新值盖掉
+      dropUndo();
       const v = Number(input.value);
       output.textContent = format(v);
       paint();
       onInput(v);
     },
+    // 双击的头两下点击可能已经把滑块挪了位置：记住每次按下前的值，撤销时回到双击之前那一刻。
+    // 用 mousedown 的 detail（系统按自己的双击速度数的连击序号），pointerdown 的 detail 恒为 0
+    onMousedown: (e) => presses.press(e.detail, Number(input.value)),
     onDblclick: () => {
       if (defaultValue == null || input.disabled) return;
-      input.value = String(defaultValue);
-      output.textContent = format(defaultValue);
-      paint();
-      onInput(defaultValue);
+      const before = presses.beforeDoubleClick(Number(input.value));
+      dropUndo();
+      setValue(defaultValue);
+      if (Math.abs(before - defaultValue) < 1e-9) return;
+      undoToast = toast(L(`已将「${label}」恢复为默认`, `${label} reset to default`), {
+        duration: 6000,
+        action: { label: L('撤销', 'Undo'), onClick: resetUndo.offer(() => setValue(before)) },
+      });
     },
   });
+  const presses = createPressHistory();
+  const resetUndo = createResetUndo();
+  let undoToast = null;
+  const dropUndo = () => {
+    resetUndo.invalidate();
+    undoToast?.remove();
+    undoToast = null;
+  };
+  const setValue = (v) => {
+    input.value = String(v);
+    output.textContent = format(v);
+    paint();
+    onInput(v);
+  };
   // 已划过的部分着色
   const paint = () => input.style.setProperty('--fill', `${((Number(input.value) - min) / (max - min)) * 100}%`);
   paint();

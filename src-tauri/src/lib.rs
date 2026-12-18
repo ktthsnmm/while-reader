@@ -110,6 +110,7 @@ pub fn run() {
         })
         .setup(move |app| {
             let handle = app.handle().clone();
+            dev::start_invisible(&handle);
             let dir = data_dir();
             let args: Vec<String> = std::env::args().skip(1).collect();
             let tx = setup_tx.clone();

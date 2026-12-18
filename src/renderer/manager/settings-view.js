@@ -106,6 +106,12 @@ const PRESETS = [
       speed: 70,
       region: 'full',
       speakOnAppear: false,
+      // 回想自测、沉浸磨耳朵会改的项，这里要撤回默认值
+      mode: 'familiarize',
+      poolSize: 20,
+      speakExample: false,
+      speakRepeat: false,
+      speakRepeatTimes: 2,
     },
   },
   {
@@ -278,6 +284,11 @@ export function mountSettingsView(root, ctx) {
   let previewTimer = 0;
   let bounceRaf = 0;
 
+  // 只显示在 Touch Bar 上时总是横着飘，「弹来弹去」不生效（和 Rust 的 engine_bouncing 一致）
+  const touchBarOnly = () => s.target === 'touchbar' && (state.env?.touchBar ?? env.touchBar) === 'ok';
+  // 实际的飘法：预览和摘要按这个画
+  const effectiveMotion = () => (s.motion === 'bounce' && !touchBarOnly() ? 'bounce' : 'scroll');
+
   const zoneOverlay = h('div', { class: 'preview-zone', hidden: true });
   const stage = h('div', { class: 'preview-stage' });
   const previewBox = h('div', { class: 'preview-box bg-split' }, zoneOverlay, stage);
@@ -293,7 +304,7 @@ export function mountSettingsView(root, ctx) {
       onClick: () => {
         previewPaused = !previewPaused;
         updatePreviewPauseUi();
-        if (s.motion === 'scroll') {
+        if (effectiveMotion() === 'scroll') {
           for (const anim of previewAnims) {
             if (previewPaused) anim.pause();
             else anim.play();
@@ -398,7 +409,7 @@ export function mountSettingsView(root, ctx) {
   }
 
   function renderZoneOverlay() {
-    if (s.motion === 'bounce' || s.region === 'full') {
+    if (effectiveMotion() === 'bounce' || s.region === 'full') {
       zoneOverlay.hidden = true;
       return;
     }
@@ -410,7 +421,7 @@ export function mountSettingsView(root, ctx) {
   }
 
   function renderPreviewSummary() {
-    if (s.motion === 'bounce') {
+    if (effectiveMotion() === 'bounce') {
       previewSummary.textContent = L(`弹来弹去 · ${s.speed} 像素/秒 · 碰边换词`, `Bounce · ${s.speed} px/s · changes on edge`);
       return;
     }
@@ -433,7 +444,7 @@ export function mountSettingsView(root, ctx) {
     const width = stage.clientWidth;
     if (!width) return;
 
-    if (s.motion === 'bounce') {
+    if (effectiveMotion() === 'bounce') {
       const stageHeight = Math.min(200, Math.max(126, Math.round(s.fontSize * 3.6 + (s.showExample ? 44 : 18))));
       stage.style.height = `${stageHeight}px`;
       let idx = 0;
@@ -1203,24 +1214,26 @@ export function mountSettingsView(root, ctx) {
     onReset: () => resetKeys(['region'], L('显示区域', 'Area')),
   });
 
+  const motionRow = settingRow({
+    title: L('飘法', 'Motion'),
+    desc: L('「横着飘」从右往左；「弹来弹去」像 DVD 屏保，碰边换词。', 'Scroll drifts right-to-left; Bounce moves diagonally and changes word on each edge.'),
+    detail: L(
+      '选择「弹来弹去」时，屏幕上始终只有一条且固定全屏，因此「显示区域」「出现频率」「飘完一条再飘下一条」不生效，换词快慢由「滚动速度」决定。',
+      'In Bounce mode, a single card bounces across the full screen, so Area, Frequency, and One at a time do not apply; Scroll speed controls how fast words change.',
+    ),
+    control: controls.motion,
+    keys: ['motion'],
+    keywords: 'motion scroll bounce dvd 飘法 弹跳 屏保',
+    onReset: () => resetKeys(['motion'], L('飘法', 'Motion')),
+  });
+
   const pacingSec = settingSection({
     id: 'pacing',
     title: L('节奏与位置', 'Pacing & position'),
     keys: SECTION_KEYS.pacing,
     onResetSection: () => resetKeys(SECTION_KEYS.pacing, L('节奏与位置', 'Pacing & position')),
     rows: [
-      settingRow({
-        title: L('飘法', 'Motion'),
-        desc: L('「横着飘」从右往左；「弹来弹去」像 DVD 屏保，碰边换词。', 'Scroll drifts right-to-left; Bounce moves diagonally and changes word on each edge.'),
-        detail: L(
-          '选择「弹来弹去」时，屏幕上始终只有一条且固定全屏，因此「显示区域」「出现频率」「飘完一条再飘下一条」不生效，换词快慢由「滚动速度」决定。',
-          'In Bounce mode, a single card bounces across the full screen, so Area, Frequency, and One at a time do not apply; Scroll speed controls how fast words change.',
-        ),
-        control: controls.motion,
-        keys: ['motion'],
-        keywords: 'motion scroll bounce dvd 飘法 弹跳 屏保',
-        onReset: () => resetKeys(['motion'], L('飘法', 'Motion')),
-      }),
+      motionRow,
       intervalRow,
       oneAtATimeRow,
       waitForSpeechRow,
@@ -1668,15 +1681,18 @@ export function mountSettingsView(root, ctx) {
   });
 
   function renderDependencies() {
-    const bounce = s.motion === 'bounce';
+    const bounce = effectiveMotion() === 'bounce';
     const filtering = nav.isFiltering();
 
     // 外观：只显示正面时「背面最多显示」不生效
     maxCharsRow.setInactive(s.content === 'front', L('只显示正面时不生效', 'Inactive in Front only mode'));
 
     // 节奏：弹来弹去时区域 / 频率 / 单条不生效
-    renderRegion(s.motion);
+    renderRegion(bounce ? 'bounce' : 'scroll');
+    motionRow.setInactive(touchBarOnly(), L('Touch Bar 上总是横着飘', 'Always scrolls on the Touch Bar'));
     regionRow.setInactive(bounce, L('弹来弹去固定全屏', 'Full screen in Bounce mode'));
+    // 只在 Touch Bar 显示时区域照样能改，但只管屏幕上的弹幕
+    regionRow.setNote(touchBarOnly() ? L('只对屏幕显示有效', 'Applies to on-screen display only') : '');
     intervalRow.setInactive(bounce, L('弹来弹去不按间隔出词', 'Not used in Bounce mode'));
     oneAtATimeRow.setInactive(bounce, L('弹来弹去本身一次一条', 'Always one in Bounce mode'));
 
@@ -1720,10 +1736,11 @@ export function mountSettingsView(root, ctx) {
     if (keys.includes('fontSize')) stage.style.setProperty('--dm-size', `${s.fontSize}px`);
     if (
       keys.some((k) =>
-        ['style', 'fontSize', 'colorMode', 'content', 'maxChars', 'speed', 'showReading', 'showExample', 'motion', 'region', 'intervalSec', 'oneAtATime', 'speakOnAppear'].includes(k),
+        ['style', 'fontSize', 'colorMode', 'content', 'maxChars', 'speed', 'showReading', 'showExample', 'motion', 'target', 'region', 'intervalSec', 'oneAtATime', 'speakOnAppear'].includes(k),
       )
     ) {
-      const visualRebuild = keys.some((k) => ['style', 'fontSize', 'colorMode', 'content', 'maxChars', 'speed', 'showReading', 'showExample', 'motion'].includes(k));
+      // target：只显示在 Touch Bar 上时总是横着飘，换显示位置可能换掉预览的飘法
+      const visualRebuild = keys.some((k) => ['style', 'fontSize', 'colorMode', 'content', 'maxChars', 'speed', 'showReading', 'showExample', 'motion', 'target'].includes(k));
       renderZoneOverlay();
       renderPreviewSummary();
       if (visualRebuild) {

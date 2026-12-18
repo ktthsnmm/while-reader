@@ -5081,7 +5081,7 @@ dependencies = [
 
 [[package]]
 name = "while-reader"
-version = "0.8.0"
+version = "0.8.1"
 dependencies = [
  "base64 0.22.1",
  "block2",
@@ -5544,14 +5544,14 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
 name = "wr-audio"
-version = "0.8.0"
+version = "0.8.1"
 dependencies = [
  "libc",
 ]
 
 [[package]]
 name = "wr-core"
-version = "0.8.0"
+version = "0.8.1"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -5571,7 +5571,7 @@ dependencies = [
 
 [[package]]
 name = "wr-touchbar"
-version = "0.8.0"
+version = "0.8.1"
 dependencies = [
  "dispatch2",
  "libc",

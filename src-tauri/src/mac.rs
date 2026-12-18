@@ -483,3 +483,16 @@ pub fn log_objc_exceptions() {
     let previous = unsafe { objc_setExceptionPreprocessor(log) };
     let _ = PREVIOUS.set(previous);
 }
+
+/// 自检隐身用（见 dev::invisible）：本应用的所有窗口全透明、鼠标穿透
+pub fn make_windows_invisible(mtm: MainThreadMarker) {
+    let app = objc2_app_kit::NSApplication::sharedApplication(mtm);
+    for win in app.windows().iter() {
+        if win.alphaValue() > 0.0 {
+            win.setAlphaValue(0.0);
+        }
+        if !win.ignoresMouseEvents() {
+            win.setIgnoresMouseEvents(true);
+        }
+    }
+}

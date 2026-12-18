@@ -130,6 +130,8 @@ While Reader is free, offline and ad-free. If it helps you, you can buy the auth
 
 <a href="https://ko-fi.com/lettherebe"><img src="https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support on Ko-fi"></a>
 
+You’ll also find it in the app’s menu bar and in Settings → Data & about.
+
 ## Run from source
 
 Install [Rust](https://rustup.rs) and Node.js, then:

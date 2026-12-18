@@ -156,6 +156,12 @@ export function settingRow({ title, desc, detail, control, keys = [], keywords =
       if (typeof control.setDisabled === 'function') control.setDisabled(!!inactive);
       else if (control instanceof HTMLInputElement || control instanceof HTMLSelectElement) control.disabled = !!inactive;
     },
+    /** 只在标题旁挂一句说明，不变灰、不锁控件；行已经 setInactive 时不动 */
+    setNote(note = '') {
+      if (el.classList.contains('is-inactive')) return;
+      depBadge.hidden = !note;
+      depBadge.textContent = note || '';
+    },
   };
 }
 

@@ -1,2 +1,2 @@
-Word lookup now uses only your Mac’s built-in dictionaries: offline and free. AI explanations and the membership are gone, so the app is completely free. Clicking part of a Japanese verb while reading (like 読んで) finds the whole word and its dictionary form.
-Built-in word lists: JLPT N5–N1. Click “Built-in word lists…” in the sidebar to add a whole list at once.
+Added “Support While Reader ☕” to the menu bar and Settings → Data & about: if the app helps you, you can buy the author a coffee on Ko-fi.
+Double-clicking a slider to reset it now offers Undo, and when words only show on the Touch Bar, the settings and preview match how they look there.
